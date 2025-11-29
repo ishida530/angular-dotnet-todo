@@ -1,0 +1,53 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <h2>{{ isEditMode ? 'Edytuj Studenta' : 'Dodaj Studenta' }}</h2>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+        <div class="form-field">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Imię i Nazwisko</mat-label>
+            <input matInput formControlName="fullName" placeholder="Wprowadź imię i nazwisko">
+            <mat-error *ngIf="fullName?.hasError('required')">
+              Imię i nazwisko jest wymagane
+            </mat-error>
+            <mat-error *ngIf="fullName?.hasError('minlength')">
+              Imię i nazwisko musi mieć co najmniej 3 znaki
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-field">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="Wprowadź adres email">
+            <mat-error *ngIf="email?.hasError('required')">
+              Email jest wymagany
+            </mat-error>
+            <mat-error *ngIf="email?.hasError('email')">
+              Wprowadź poprawny adres email
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-field checkbox-field">
+          <mat-checkbox formControlName="isPresent" color="primary">
+            Obecny
+          </mat-checkbox>
+        </div>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="!studentForm.valid">
+            {{ isEditMode ? 'Zapisz' : 'Dodaj' }}
+          </button>
+          <button mat-raised-button type="button" (click)="onCancel()">
+            Anuluj
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
